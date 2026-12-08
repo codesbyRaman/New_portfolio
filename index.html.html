@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramandeep Kaur — Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Ramandeep Kaur, a computer science diploma student. Shows an intro, skills, four web projects, education and contact buttons. Clean modern blue layout with a light and dark theme toggle. Similar to a developer resume site.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fc;--surface:#fff;--ink:#0f172a;--muted:#5b6478;--line:#e3e8f2;--brand:#2563eb;--brand-2:#7c3aed;--soft:#eaf0ff;--shadow:0 8px 30px rgba(15,23,42,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--surface:#131a2e;--ink:#eef2ff;--muted:#9aa5c0;--line:#222c47;--brand:#6ea0ff;--brand-2:#a78bfa;--soft:#1a2547;--shadow:0 8px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1020;--surface:#131a2e;--ink:#eef2ff;--muted:#9aa5c0;--line:#222c47;--brand:#6ea0ff;--brand-2:#a78bfa;--soft:#1a2547;--shadow:0 8px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem}.logo b{color:var(--brand)}
+.links{display:flex;gap:22px;align-items:center;font-size:.92rem;color:var(--muted);font-weight:500}
+.links a:hover{color:var(--brand)}
+.theme{background:var(--surface);border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.hero{padding:88px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--brand);padding:6px 14px;border-radius:99px;font-size:.82rem;font-weight:600;margin-bottom:20px}
+.badge i{width:8px;height:8px;border-radius:50%;background:#22c55e;display:block}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.02em;margin-bottom:16px}
+h1 span{background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.08rem;max-width:520px;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.profile{padding:30px;text-align:center}
+.avatar{width:112px;height:112px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;font-size:2.4rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.profile h3{font-size:1.2rem}.profile .role{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);padding-top:18px}
+.stats b{display:block;font-size:1.3rem;color:var(--brand)}.stats small{color:var(--muted);font-size:.75rem}
+section{padding:64px 0}
+.eyebrow{color:var(--brand);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.sub{color:var(--muted);max-width:600px;margin-bottom:36px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+.about .card{padding:30px;color:var(--muted)}.about .card p+p{margin-top:12px}
+.facts{padding:26px;list-style:none}.facts li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.facts li:last-child{border:none}.facts span{color:var(--muted)}.facts b{text-align:right}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skills .card{padding:24px}.skills h4{margin-bottom:14px;font-size:1rem}
+.chip{display:inline-block;background:var(--soft);color:var(--brand);font-size:.8rem;font-weight:600;padding:6px 13px;border-radius:99px;margin:0 6px 8px 0}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.proj{padding:26px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.proj:hover{transform:translateY(-4px);border-color:var(--brand)}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px}
+.proj h3{font-size:1.1rem;margin-bottom:8px}.proj p{color:var(--muted);font-size:.92rem;margin-bottom:14px;flex:1}
+.timeline{border-left:2px solid var(--line);padding-left:26px;margin-left:8px}
+.tl{position:relative;padding-bottom:6px}.tl::before{content:"";position:absolute;left:-34px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--brand);border:3px solid var(--bg)}
+.tl .when{color:var(--brand);font-weight:700;font-size:.85rem}.tl h3{font-size:1.1rem;margin:2px 0}.tl p{color:var(--muted);font-size:.93rem}
+.contact{padding:48px 30px;text-align:center;background:linear-gradient(135deg,var(--brand),var(--brand-2));border:none;color:#fff}
+.contact h2{color:#fff}.contact p{opacity:.9;max-width:520px;margin:0 auto 26px}
+.contact .cta{justify-content:center}.contact .btn-ghost{background:#fff;color:#1e3a8a}
+.contact .btn-line{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.phone{margin-top:22px;font-weight:600;opacity:.95}
+footer{text-align:center;padding:30px 0 40px;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.hero .wrap,.about{grid-template-columns:1fr}.links a:not(.keep){display:none}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a href="#top" class="logo">Ramandeep Kaur</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a>
+    <a href="#contact" class="btn btn-primary keep" style="padding:9px 18px;color:#fff">Contact</a>
+    <button class="theme" id="theme" aria-label="Toggle theme">🌓</button>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="badge"><i></i> Computer Science Diploma Student</div>
+    <h1>Hi, I’m <span>Ramandeep Kaur</span>.<br>I'm Web Developer.</h1>
+    <p class="lead">Computer Science diploma student with hands-on experience in HTML, CSS, Bootstrap, JavaScript, Python and PostgreSQL, delivering real projects from healthcare to e-commerce.</p>
+    <div class="cta">
+      <a href="#projects" class="btn btn-primary">View My Work →</a>
+      <a href="#contact" class="btn btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="card profile">
+    <div class="avatar">RK</div>
+    <h3>Ramandeep Kaur</h3>
+    <p class="role">Web Developer · CS Diploma</p>
+    <div class="stats"><div><b>4+</b><small>Projects</small></div><div><b>2027</b><small>Diploma Certified</small></div></div>
+  </div>
+</div></header>
+
+<section id="about"><div class="wrap">
+  <div class="eyebrow">About</div><h2>A little about Me!</h2>
+  <p class="sub">A quick look at who I am and what I enjoy building.</p>
+  <div class="about">
+    <div class="card">
+      <p>I’m pursuing a Diploma in Computer Science and learn best by building. Each project I’ve submitted pushed me to plan a layout, write structured code and polish the details until it works on any screen.</p>
+      <p>I enjoy exploring new ideas across different areas, from healthcare to science to product design, and I’m always learning new ways to make websites cleaner, faster and easier to use.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="eyebrow">Skills</div><h2>Tools I work with</h2>
+  <p class="sub">Technologies I’ve used across my coursework and projects.</p>
+  <div class="skills">
+    <div class="card"><h4>💻 Front-end</h4><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">JavaScript</span></div>
+    <div class="card"><h4>🗄️ Back-end &amp; Database</h4><span class="chip">Python</span><span class="chip">PostgreSQL</span></div>
+    <div class="card"><h4>🎯 Design</h4><span class="chip">Responsive layouts</span><span class="chip">Dark/light themes</span><span class="chip">UI basics</span></div>
+    <div class="card"><h4>🤝 Professional</h4><span class="chip">Problem solving</span><span class="chip">Quick learner</span><span class="chip">Teamwork</span><span class="chip">Time management</span></div>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="eyebrow">Projects</div><h2>My work</h2>
+  <p class="sub">Projects I’ve designed and built during my diploma.</p>
+  <div class="projects">
+    <article class="card proj"><div class="ico">🏥</div><h3>IK NOOR NEKI DA CHARITABLE HOSPITAL</h3><p>A web application for a charitable hospital, with a Python backend and a PostgreSQL database, presenting services and care information clearly with an easy path for patients to get in touch.</p><div><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span><span class="chip">Python</span><span class="chip">PostgreSQL</span></div></article>
+    <article class="card proj"><div class="ico">🧠</div><h3>Brain Science Room</h3><p>A science-themed, visual page that explains brain and neuroscience topics in an engaging, easy-to-scan layout.</p><div><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div></article>
+    <article class="card proj"><div class="ico">📡</div><h3>Radar</h3><p>A radar-style interface with animated scanning effects, built to practise CSS animation and layered visuals.</p><div><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Animation</span></div></article>
+    <article class="card proj"><div class="ico">👟</div><h3>Nike Collection</h3><p>A product showcase page with a responsive grid and hover effects, modelled on a modern e-commerce storefront.</p><div><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">Bootstrap</span></div></article>
+  </div>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <div class="eyebrow">Education</div><h2>Background</h2>
+  <p class="sub">My academic journey so far.</p>
+  <div class="timeline"><div class="tl"><div class="when">2024 – 2027</div><h3>Diploma in Computer Science</h3><p>Coursework in programming, web technologies and databases, with multiple practical projects submitted.</p></div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="card contact">
+    <h2>Get in touch</h2>
+    <p>Feel free to reach out if you’d like to know more about my projects.</p>
+    <div class="cta">
+      <a href="mailto:raman.chahal1309@gmail.com" class="btn btn-ghost">✉️ Email Me</a>
+      <a href="https://www.linkedin.com/in/ramandeep-kaur-7095a0390" target="_blank" rel="noopener" class="btn btn-line">🔗 LinkedIn</a>
+    </div>
+    <div class="phone">raman.chahal1309@gmail.com</div>
+  </div>
+</div></section>
+
+<footer>© 2026 Ramandeep Kaur · Built with web Technologies</footer>
+
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme');
+  try{var s=localStorage.getItem('theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);
+    try{localStorage.setItem('theme',n)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
